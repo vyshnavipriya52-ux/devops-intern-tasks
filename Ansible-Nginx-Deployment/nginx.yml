@@ -1,0 +1,21 @@
+---
+- name: Install and Configure Nginx
+  hosts: web
+  become: yes
+
+  tasks:
+
+    - name: Install Nginx
+      yum:
+        name: nginx
+        state: present
+
+    - name: Start Nginx Service
+      service:
+        name: nginx
+        state: started
+
+    - name: Enable Nginx Service
+      service:
+        name: nginx
+        enabled: yes
